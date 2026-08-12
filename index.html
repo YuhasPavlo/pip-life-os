@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071109" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PIP LIFE OS" />
+  <title>PIP // LIFE OS — Local Vault</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-title">PIP // LIFE OS</div>
+      <div class="brand-sub">PERSONAL INFORMATION PROCESSOR</div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" data-screen="home">HOME</button>
+      <button class="nav-btn" data-screen="quests">QUESTS</button>
+      <button class="nav-btn" data-screen="skills">SKILLS</button>
+      <button class="nav-btn" data-screen="journal">JOURNAL</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span id="clock"></span>
+      <span>LOCAL MODE</span>
+    </div>
+  </aside>
+
+  <main class="app">
+    <section id="home" class="screen active">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">CHARACTER</div>
+          <h1 id="characterName">PAVEL</h1>
+        </div>
+        <div class="level-box">
+          <span>LEVEL</span>
+          <strong id="levelValue">1</strong>
+        </div>
+      </header>
+
+      <div class="xp-card card">
+        <div class="row spread">
+          <span>EXPERIENCE</span>
+          <span id="xpText">0 / 100 XP</span>
+        </div>
+        <div class="progress"><div id="xpBar" class="progress-fill"></div></div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="primary-btn" id="quickQuestBtn">+ QUEST</button>
+        <button class="ghost-btn" id="quickEntryBtn">+ JOURNAL</button>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="section-title">MAIN QUEST</div>
+          <div id="mainQuestHome" class="empty-state">Нет активного главного квеста</div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">ACTIVE QUESTS</div>
+          <div id="todayQuests"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">TOP SKILLS</div>
+          <div id="homeSkills"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">LATEST JOURNAL ENTRY</div>
+          <div id="latestJournal" class="empty-state">Записей пока нет</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quests" class="screen">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">MISSION CONTROL</div>
+          <h1>QUESTS</h1>
+        </div>
+        <button id="newQuestBtn" class="primary-btn">+ NEW</button>
+      </header>
+
+      <div class="card filters">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="main">MAIN</button>
+        <button class="filter-btn" data-filter="side">SIDE</button>
+        <button class="filter-btn" data-filter="done">DONE</button>
+      </div>
+
+      <div id="questList" class="quest-list"></div>
+    </section>
+
+    <section id="skills" class="screen">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">CHARACTER DEVELOPMENT</div>
+          <h1>SKILLS</h1>
+        </div>
+      </header>
+
+      <div id="skillsGrid" class="skills-grid"></div>
+    </section>
+
+    <section id="journal" class="screen">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PRIVATE ARCHIVE</div>
+          <h1>JOURNAL</h1>
+        </div>
+        <button id="newEntryBtn" class="primary-btn">+ NEW</button>
+      </header>
+
+      <div class="vault-card card">
+        <div class="section-title">DATA VAULT</div>
+        <div class="vault-stats">
+          <div><span>QUESTS</span><strong id="vaultQuestCount">0</strong></div>
+          <div><span>JOURNAL</span><strong id="vaultJournalCount">0</strong></div>
+          <div><span>LAST SAVE</span><strong id="vaultLastBackup">—</strong></div>
+        </div>
+        <div class="journal-tools">
+          <button id="exportBtn" class="primary-btn">SAVE DATA</button>
+          <label class="ghost-btn file-btn">
+            LOAD DATA
+            <input id="importInput" type="file" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <div class="vault-note">Текущий прогресс хранится на этом устройстве. SAVE DATA создаёт переносимый файл для iCloud Drive.</div>
+      </div>
+
+      <div id="journalList" class="journal-list"></div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Основная навигация">
+    <button class="mobile-nav-btn active" data-screen="home">
+      <span class="nav-icon">⌂</span><span>HOME</span>
+    </button>
+    <button class="mobile-nav-btn" data-screen="quests">
+      <span class="nav-icon">◎</span><span>QUESTS</span>
+    </button>
+    <button class="mobile-nav-btn" data-screen="skills">
+      <span class="nav-icon">▲</span><span>SKILLS</span>
+    </button>
+    <button class="mobile-nav-btn" data-screen="journal">
+      <span class="nav-icon">▤</span><span>JOURNAL</span>
+    </button>
+  </nav>
+
+  <dialog id="questDialog">
+    <form method="dialog" id="questForm" class="modal-card">
+      <div class="modal-title">NEW QUEST</div>
+
+      <label>
+        Название
+        <input id="questTitle" required maxlength="100" placeholder="Например: собрать автономный радар" />
+      </label>
+
+      <div class="form-row">
+        <label>
+          Тип
+          <select id="questType">
+            <option value="main">Main Quest</option>
+            <option value="side" selected>Side Quest</option>
+          </select>
+        </label>
+
+        <label>
+          Сложность
+          <select id="questXp">
+            <option value="10">Мелкая — 10 XP</option>
+            <option value="25" selected>Обычная — 25 XP</option>
+            <option value="50">Сложная — 50 XP</option>
+            <option value="100">Большой квест — 100 XP</option>
+            <option value="250">Достижение — 250 XP</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Навык
+        <select id="questSkill"></select>
+      </label>
+
+      <label>
+        Заметка
+        <textarea id="questNote" rows="3" placeholder="Что считается выполнением?"></textarea>
+      </label>
+
+      <div class="modal-actions">
+        <button value="cancel" class="ghost-btn">CANCEL</button>
+        <button type="submit" value="default" class="primary-btn">ADD QUEST</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="journalDialog">
+    <form method="dialog" id="journalForm" class="modal-card">
+      <div class="modal-title">NEW JOURNAL ENTRY</div>
+
+      <label>
+        Заголовок
+        <input id="entryTitle" maxlength="100" placeholder="Например: первый нормальный прототип" />
+      </label>
+
+      <label>
+        Запись
+        <textarea id="entryText" rows="8" required placeholder="Что сегодня произошло? Что хочется сохранить?"></textarea>
+      </label>
+
+      <div class="form-row">
+        <label>
+          Настроение
+          <select id="entryMood">
+            <option value="5">5 / 10</option>
+            <option value="6">6 / 10</option>
+            <option value="7" selected>7 / 10</option>
+            <option value="8">8 / 10</option>
+            <option value="9">9 / 10</option>
+            <option value="10">10 / 10</option>
+            <option value="4">4 / 10</option>
+            <option value="3">3 / 10</option>
+            <option value="2">2 / 10</option>
+            <option value="1">1 / 10</option>
+          </select>
+        </label>
+
+        <label>
+          Тег
+          <input id="entryTag" maxlength="30" placeholder="robotics" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button value="cancel" class="ghost-btn">CANCEL</button>
+        <button type="submit" value="default" class="primary-btn">SAVE ENTRY</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
